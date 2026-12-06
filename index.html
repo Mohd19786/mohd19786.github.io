@@ -239,5 +239,29 @@ Message: ${document.getElementById('message').value}`;
     </section>
   </main>
   <footer>© 2026 <strong>MHQ TRADERS</strong> · Building Better Together</footer>
+  <script>
+document.querySelectorAll('.product').forEach(card => {
+  const heading = card.querySelector('h3');
+  if (!heading) return;
+
+  const button = document.createElement('button');
+  button.textContent = 'Get Price';
+  button.type = 'button';
+  button.style.cssText =
+    'background:#eab329;color:#10243a;padding:10px 18px;border:0;border-radius:7px;font-weight:bold;margin-top:12px;cursor:pointer;';
+
+  button.onclick = () => {
+    const material = document.getElementById('material');
+    if (material) {
+      material.value = heading.textContent.trim();
+      document.getElementById('enquiry').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  card.appendChild(button);
+});
+  </script>
 </body>
 </html>

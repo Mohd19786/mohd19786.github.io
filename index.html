@@ -150,6 +150,51 @@ style="width:100%;height:140px;object-fit:cover;border-radius:10px;"><div class=
 
   </div>
 </section>
+    <section id="enquiry" style="padding:50px 6%;background:#f4f6fa;color:#10243a;">
+  <div style="max-width:650px;margin:auto;">
+    <h2 style="text-align:center;">Request a Price</h2>
+    <p style="text-align:center;">Get a quick quotation from MHQ TRADERS.</p>
+
+    <form onsubmit="sendEnquiry(event)" style="display:grid;gap:14px;">
+      <input id="customer" placeholder="Your Name" required style="padding:14px;">
+      <input id="mobile" type="tel" placeholder="Your Mobile Number" required style="padding:14px;">
+
+      <select id="material" required style="padding:14px;">
+        <option value="">Select Material</option>
+        <option>20MM</option>
+        <option>6MM</option>
+        <option>10MM</option>
+        <option>40MM</option>
+        <option>ROBO SAND</option>
+        <option>CEMENT</option>
+      </select>
+
+      <input id="quantity" placeholder="Quantity required (e.g. 10 tons)" required style="padding:14px;">
+      <input id="location" placeholder="Delivery Location" required style="padding:14px;">
+      <textarea id="message" placeholder="Additional message (optional)" style="padding:14px;"></textarea>
+
+      <button type="submit" style="padding:15px;background:#eab329;color:#10243a;border:0;border-radius:7px;font-weight:bold;">
+        Submit Price Enquiry on WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+function sendEnquiry(event) {
+  event.preventDefault();
+
+  const msg = `PRICE ENQUIRY - MHQ TRADERS
+Name: ${document.getElementById('customer').value}
+Mobile: ${document.getElementById('mobile').value}
+Material: ${document.getElementById('material').value}
+Quantity: ${document.getElementById('quantity').value}
+Delivery Location: ${document.getElementById('location').value}
+Message: ${document.getElementById('message').value}`;
+
+  window.open('https://wa.me/919573444033?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
     <section id="about">
       <div class="about">
         <div>
